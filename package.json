@@ -1,0 +1,19 @@
+{
+  "name": "advent-of-code-2026",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "day01": "npm run build --silent && node dist/day01/day01.js",
+    "day02": "npm run build --silent && node dist/day02/day02.js",
+    "test": "npm run build --silent && node --test dist/day01/day01.test.js dist/day02/Robot.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
