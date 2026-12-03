@@ -10,7 +10,8 @@
     "build": "tsc",
     "day01": "npm run build --silent && node dist/day01/day01.js",
     "day02": "npm run build --silent && node dist/day02/day02.js",
-    "test": "npm run build --silent && node --test dist/day01/day01.test.js dist/day02/Robot.test.js"
+    "day03": "npm run build --silent && node dist/day03/day03.js",
+    "test": "npm run build --silent && node --test dist/day01/day01.test.js dist/day02/Robot.test.js dist/day03/ForestMap.test.js"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

@@ -1,6 +1,6 @@
 # advent-of-code-2026
 
-Soluciones a los desafíos de Advent of Code 2026, que aprovecharé para aprender TypeScript.
+Soluciones a los desafíos de Advent of Code 2026.
 
 Se necesita Node.js 18 o posterior. Instala las dependencias con `npm install`.
 
@@ -13,10 +13,7 @@ npm run day01 -- inputs/day01.txt
 npm run day02
 ```
 
-Estos comandos compilan TypeScript antes de ejecutar el programa.
-
 Los programas están en `src/` y las entradas personales en `inputs/`. Las
-entradas no se incluyen en Git. Para añadir otro día, crea un archivo como
-`src/day03.ts` y añade su comando a los scripts de `package.json`.
+entradas no se incluyen en Git.
 
 Para comprobar y compilar todos los programas, ejecuta `npm run build`.
