@@ -32,7 +32,9 @@ for (let i = 0; i < microwaveButtons.length; i++) {
     resultados.push(resultado);
   }
   for (let j = 0; j < microwaveButtons.length; j++) {
-    let resultado = microwave.operate(microwaveButtons[i]! + microwaveButtons[j]!);
+    let resultado = microwave.operate(
+      microwaveButtons[i]! + microwaveButtons[j]!,
+    );
     if (!resultados.includes(resultado)) {
       resultados.push(resultado);
     }
@@ -48,3 +50,31 @@ for (let i = 0; i < microwaveButtons.length; i++) {
 }
 
 console.log(resultados.reduce((acc, curr) => acc + curr, 0));
+
+// Part 2
+
+const exploredValues: number[] = [];
+
+const pendingInstructions: string[] = [];
+
+for (let button of microwaveButtons) {
+  const result = microwave.operate(button);
+  if (!exploredValues.includes(result) && result > 0 && result < 10000) {
+    exploredValues.push(result);
+    pendingInstructions.push(button);
+  }
+}
+
+while (pendingInstructions.length > 0) {
+  const instruction = pendingInstructions.shift()!;
+  for (let i = 0; i < microwaveButtons.length; i++) {
+    const newInstruction = instruction + microwaveButtons[i]!;
+    const result = microwave.operate(newInstruction);
+    if (!exploredValues.includes(result) && result > 0 && result < 10000) {
+      exploredValues.push(result);
+      pendingInstructions.push(newInstruction);
+    }
+  }
+}
+
+console.log(exploredValues.reduce((acc, curr) => acc + curr, 0));
