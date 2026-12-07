@@ -13,7 +13,8 @@
     "day03": "npm run build --silent && node dist/day03/day03.js",
     "day04": "npm run build --silent && node dist/day04/day04.js",
     "day05": "npm run build --silent && node dist/day05/day05.js",
-    "test": "npm run build --silent && node --test dist/day01/day01.test.js dist/day02/Robot.test.js dist/day03/ForestMap.test.js dist/day04/Barcode.test.js dist/day04/day04.test.js dist/day05/FancyMicrowave.test.js"
+    "day06": "npm run build --silent && node dist/day06/day06.js",
+    "test": "npm run build --silent && node --test dist/day01/day01.test.js dist/day02/Robot.test.js dist/day03/ForestMap.test.js dist/day04/Barcode.test.js dist/day04/day04.test.js dist/day05/FancyMicrowave.test.js dist/day06/Node.test.js"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
