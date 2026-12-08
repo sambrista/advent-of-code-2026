@@ -65,17 +65,22 @@ export class GridParser {
         originNode.coordinates = { x: 0, y: 0 };
         let [downNode, rightNode] = originNode!.getConnections();
         leftNode = originNode;
-        
-        /*while (rightNode!.countConnections() !== 2) {
+        /*
+        // First row
+        while (rightNode!.countConnections() !== 2) {
             rightNode!.coordinates = { x: leftNode!.coordinates!.x + 1, y: leftNode!.coordinates!.y };
-            const nextNode = leftNode!.getConnections().find(node => 
+            const nextNode = rightNode!.getConnections().find(node => 
                 node.countConnections() !== 4 && node.coordinates === null
             );
-            if (nextNode) {
-                rightNode = nextNode;
-            } else {
-                break;
-            }
-        }*/
+            leftNode = rightNode!;
+            rightNode = nextNode;
+        }
+        downNode!.coordinates = { x: 0, y: 1 };
+        Obtener nodo de derecha (4 vecinos)
+        Obtener nodo de abajo (3 vecinos, sin coords)
+        Bucle hacia la derecha (2 vecinos con coords)
+
+        Luego: última fila
+        */
     }
 }
