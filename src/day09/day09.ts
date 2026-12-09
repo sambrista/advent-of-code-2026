@@ -13,3 +13,4 @@ mainboard.print();
 mainboard.recover();
 console.log("After recovery:");
 mainboard.print();
+console.log(`Microseconds to print: ${mainboard.microsecondsToPrint()}`);
