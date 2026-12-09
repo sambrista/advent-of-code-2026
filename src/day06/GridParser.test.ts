@@ -152,17 +152,37 @@ test("getNodeByValue encuentra nodos después de múltiples parseInstruction", (
   assert.notStrictEqual(node40, null);
 });
 
-test("locateCenterNode retorna el nodo 6 como centro del grafo", () => {
+
+test("crea una rejilla de 3x3 y localiza el nodo 5 como centro", () => {
   const parser = new GridParser();
-  parser.parseInstruction("7-8");
-  parser.parseInstruction("6-9,8");
-  parser.parseInstruction("1-4,6");
-  parser.parseInstruction("5-7,6,2");
-  parser.parseInstruction("9-2,4");
-  parser.parseInstruction("3-1");
-  parser.parseInstruction("8-3");
-  
-  const centerNode = parser.locateCenterNode();
-  assert.notStrictEqual(centerNode, null);
-  assert.equal(centerNode!.value, 6);
+  for (const instruction of ["1-2,4", "2-3,5", "3-6", "4-5,7", "5-6,8", "6-9", "7-8", "8-9"]) {
+    parser.parseInstruction(instruction);
+  }
+
+  const expectedConnections = [
+    [2, 4], [1, 3, 5], [2, 6],
+    [1, 5, 7], [2, 4, 6, 8], [3, 5, 9],
+    [4, 8], [5, 7, 9], [6, 8],
+  ];
+
+  assert.equal(parser.getSideLength(), 3);
+  for (const [index, expected] of expectedConnections.entries()) {
+    const node = parser.getNodeByValue(index + 1);
+    assert.notStrictEqual(node, null);
+    assert.deepEqual(node!.getConnections().map(connection => connection.value).sort((a, b) => a - b), expected);
+  }
+  assert.strictEqual(parser.locateCenterNode(), parser.getNodeByValue(5));
+
+  parser.assignCoordinates();
+  const topLeft = parser.getNodeByValue(1)!;
+  assert.deepEqual(topLeft.coordinates, { x: 0, y: 0 });
+
+  const right = topLeft.getConnections().find(node =>
+    node.coordinates?.x === 1 && node.coordinates.y === 0
+  );
+  assert.ok(right, "Un vecino de la esquina superior izquierda debe estar en (1, 0)");
+
+  const topRight = right.getConnections().find(node => node !== topLeft && node.countConnections() === 2);
+  assert.ok(topRight, "La primera fila debe terminar en otra esquina");
+  assert.deepEqual(topRight.coordinates, { x: 2, y: 0 });
 });
