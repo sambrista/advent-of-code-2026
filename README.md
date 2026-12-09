@@ -14,6 +14,7 @@ npm run day02 -- inputs/day02.txt
 npm run day03 -- inputs/day03.txt
 npm run day04 -- inputs/day04.txt
 npm run day05 -- inputs/day05.txt
+npm run day08 -- inputs/day08.txt
 ```
 
 Los programas están en `src/` y las entradas personales en `inputs/`. Las
