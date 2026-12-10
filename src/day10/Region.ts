@@ -1,9 +1,10 @@
 import { Area } from "./Area.ts";
+import type { MapElement } from "./MapElement.ts";
 
 export class Region {
-    private _map: string[][];
+    private _map: MapElement[][];
     private _areas: Area[];
-    constructor(map: string[][]) {
+    constructor(map: MapElement[][]) {
         this._map = map;
         this._areas = [];
         this.extractAreas();
@@ -29,9 +30,9 @@ export class Region {
     }
 
     extractArea(startX: number, endX: number) : Area {
-        const areaMap: string[][] = [];
+        const areaMap: MapElement[][] = [];
         for (let y = 0; y < this._map.length; y++) {
-            const row: string[] = [];
+            const row: MapElement[] = [];
             for (let x = startX; x <= endX; x++) {
                 row.push(this._map[y]![x]!);
             }
@@ -56,5 +57,13 @@ export class Region {
         }
         }
         return positions;
+    }
+
+    getDistancesToShelters(): (number | null)[] {
+        return this._areas.map(area => area.getDistanceToShelter());
+    }
+
+    fewerInstructionsRequiredToShelterRobots(): number | null {
+        return this.getDistancesToShelters().reduce((acc, distance) => acc! + distance!, 0);  
     }
 }
