@@ -17,7 +17,8 @@
     "day07": "npm run build --silent && node dist/day07/day07.js",
     "day08": "npm run build --silent && node dist/day08/day08.js",
     "day09": "npm run build --silent && node dist/day09/day09.js",
-    "test": "npm run build --silent && node --test dist/day01/day01.test.js dist/day02/Robot.test.js dist/day03/ForestMap.test.js dist/day04/Barcode.test.js dist/day04/day04.test.js dist/day05/FancyMicrowave.test.js dist/day06/Node.test.js dist/day06/GridParser.test.js dist/day09/Mainboard.test.js dist/day09/Trace.test.js"
+    "day10": "npm run build --silent && node dist/day10/day10.js",
+    "test": "npm run build --silent && node --test dist/day01/day01.test.js dist/day02/Robot.test.js dist/day03/ForestMap.test.js dist/day04/Barcode.test.js dist/day04/day04.test.js dist/day05/FancyMicrowave.test.js dist/day06/Node.test.js dist/day06/GridParser.test.js dist/day09/Mainboard.test.js dist/day09/Trace.test.js dist/day10/maps.test.js"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
