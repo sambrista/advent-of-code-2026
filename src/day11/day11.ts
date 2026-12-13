@@ -20,7 +20,7 @@ for await (const line of lines) {
   }
 }
 
-console.log(computer.getValue());
+console.log(`Final accumulator value: ${computer.getValue()}`);
 
 const reverseComputer = new ReverseComputer(2026);
 const reverseLines = createInterface({
@@ -40,18 +40,4 @@ for (let line of reversedLines) {
   reverseComputer.reverseParseInstruction(line);
 }
 
-console.log(reverseComputer.getValues());
-
-for (let value of reverseComputer.getValues()) {
-    const testComputer = new Computer(value);
-    const testLines = createInterface({
-        input: createReadStream(filePath),
-        crlfDelay: Infinity,
-    });
-    for await (const line of testLines) {
-        if (line.trim().length > 0) {
-            testComputer.parseInstruction(line);
-        }
-    }
-    console.log(`Starting with ${value} results in ${testComputer.getValue()}`);
-}
+console.log(`Reverse computer values length: ${reverseComputer.getValues().size}`);
