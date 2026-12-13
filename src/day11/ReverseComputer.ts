@@ -2,14 +2,13 @@ export class ReverseComputer {
   private readonly statementRegex = /^acc = (acc|-?\d+) ([+-]) (acc|-?\d+)$/;
   private readonly conditionalStatementRegex =
     /^acc = (acc|-?\d+) ([+-]) (acc|-?\d+) if acc ([><]) (-?\d+)$/;
-  accumulatorValues: number[] = [];
+  accumulatorValues: Set<number>;
 
   constructor(finalValue: number) {
-    this.accumulatorValues.push(finalValue);
+    this.accumulatorValues = new Set([finalValue]);
   }
 
   reverseParseInstruction(instruction: string): void {
-    console.log(`Reversing instruction: ${instruction}`);
     const conditionalMatch = instruction.match(this.conditionalStatementRegex);
     if (conditionalMatch) {
       const [, leftOperator, operator, rightOperator, greaterOrLess, value] =
@@ -21,13 +20,11 @@ export class ReverseComputer {
         greaterOrLess!,
         value!,
       );
-      this.accumulatorValues = [...new Set([...this.accumulatorValues])]; // Remove duplicates
     } else if (instruction.match(this.statementRegex)) {
       const [, leftOperator, operator, rightOperator] = instruction.match(
         this.statementRegex,
       )!;
       this.reverseOperateAccumulator(operator!, leftOperator!, rightOperator!);
-      return;
     } else {
       throw new Error(`Invalid instruction: ${instruction}`);
     }
@@ -38,19 +35,21 @@ export class ReverseComputer {
     leftOperator: string,
     rightOperator: string,
   ): void {
-    this.accumulatorValues = this.accumulatorValues.map((value) => {
+    const newValues = new Set<number>();
+    for (const value of this.accumulatorValues) {
       if (leftOperator === "acc") {
-        let rightValue: number = parseInt(rightOperator, 10);
-        return this.deduceLeftMember(value, rightValue, operator);
+        const rightValue: number = parseInt(rightOperator, 10);
+        newValues.add(this.deduceLeftMember(value, rightValue, operator));
       } else if (rightOperator === "acc") {
-        let leftValue: number = parseInt(leftOperator, 10);
-        return this.deduceRightMember(value, leftValue, operator);
+        const leftValue: number = parseInt(leftOperator, 10);
+        newValues.add(this.deduceRightMember(value, leftValue, operator));
       } else {
         throw new Error(
           `Invalid instruction: ${operator} ${leftOperator} ${rightOperator}`,
         );
       }
-    });
+    }
+    this.accumulatorValues = newValues;
   }
 
   reverseOperateAccumulatorConditionally(
@@ -60,32 +59,35 @@ export class ReverseComputer {
     greaterOrLess: string,
     value: string,
   ): void {
-    this.accumulatorValues = this.accumulatorValues
-      .map((accValue) => {
-        let previousValue: number;
-        let numericalValue: number = parseInt(value, 10);
-        if (leftOperator === "acc") {
-          previousValue = this.deduceLeftMember(accValue, parseInt(rightOperator, 10), operator);
-        } else if (rightOperator === "acc") {
-          previousValue = this.deduceRightMember(accValue, parseInt(leftOperator, 10), operator);
-        } else {
-          throw new Error(
-            `Invalid instruction: ${operator} ${leftOperator} ${rightOperator}`,
-          );
-        }
+    const numericalValue: number = parseInt(value, 10);
+    const leftParsed = leftOperator !== "acc" ? parseInt(leftOperator, 10) : NaN;
+    const rightParsed = rightOperator !== "acc" ? parseInt(rightOperator, 10) : NaN;
 
-        if (greaterOrLess === ">" && previousValue! > numericalValue) {
-          console.log(`Previous value ${previousValue} is greater than ${numericalValue}`);
-          return previousValue;
-        } else if (greaterOrLess === "<" && previousValue! < numericalValue) {
-          console.log(`Previous value ${previousValue} is less than ${numericalValue}`);
-          return previousValue;
-        } else {
-          console.log(`Previous value ${previousValue} does not satisfy the condition ${greaterOrLess} ${numericalValue}`);
-          return accValue;
-        }
-      })
-      .filter((v): v is number => !!v);
+    const newValues = new Set<number>();
+    for (const accValue of this.accumulatorValues) {
+      let previousValue: number;
+      if (leftOperator === "acc") {
+        previousValue = this.deduceLeftMember(accValue, rightParsed, operator);
+      } else if (rightOperator === "acc") {
+        previousValue = this.deduceRightMember(accValue, leftParsed, operator);
+      } else {
+        throw new Error(
+          `Invalid instruction: ${operator} ${leftOperator} ${rightOperator}`,
+        );
+      }
+
+      if (greaterOrLess === ">" && previousValue! > numericalValue) {
+        newValues.add(previousValue);
+      } else if (greaterOrLess === "<" && previousValue! < numericalValue) {
+        newValues.add(previousValue);
+      }
+      if (greaterOrLess === ">" && accValue <= numericalValue) {
+        newValues.add(accValue);
+      } else if (greaterOrLess === "<" && accValue >= numericalValue) {
+        newValues.add(accValue);
+      }
+    }
+    this.accumulatorValues = newValues;
   }
 
   deduceRightMember(result: number, leftMember: number, operator: string): number {
@@ -108,7 +110,7 @@ export class ReverseComputer {
     }
   }
 
-  getValues(): number[] {
+  getValues(): Set<number> {
     return this.accumulatorValues;
   }
 }
